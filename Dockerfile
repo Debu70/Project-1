@@ -1,13 +1,14 @@
-# Contour — static site image
 FROM nginx:1.27-alpine
 
-# Remove nginx's default sample site
+# Remove default nginx website
 RUN rm -rf /usr/share/nginx/html/*
 
-# Copy the static blog files into nginx's web root
-COPY site/ /usr/share/nginx/html/
+# Copy website files
+COPY index.html /usr/share/nginx/html/
+COPY post.html /usr/share/nginx/html/
+COPY style.css /usr/share/nginx/html/
 
-# Lightweight nginx config: clean caching for assets, SPA-less static serving
+# Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
